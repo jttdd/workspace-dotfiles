@@ -47,6 +47,7 @@ done
 PB_REL="https://github.com/protocolbuffers/protobuf/releases"
 curl -LO $PB_REL/download/v30.2/protoc-30.2-linux-${PROTOC_ARCH}.zip
 unzip -o protoc-30.2-linux-${PROTOC_ARCH}.zip -d $HOME/.local
+rm -f protoc-30.2-linux-${PROTOC_ARCH}.zip
 
 
 #### Neovim
