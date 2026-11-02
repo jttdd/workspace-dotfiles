@@ -152,7 +152,10 @@ mkdir -p ~/.agents
 ln -sfn "$DOTFILES_PATH/.agents/skills" ~/.agents/skills
 
 #### Git
-git config --global include.path "~/.gitconfig-ext"
+# --add because workspaces already set multiple include.path values, which a plain set refuses to overwrite.
+if ! git config --global --get-all include.path | rg -qxF '~/.gitconfig-ext'; then
+  git config --global --add include.path "~/.gitconfig-ext"
+fi
 git config --global feature.manyFiles true
 git config --global index.threads true
 git config --global merge.tool nvimdiff
