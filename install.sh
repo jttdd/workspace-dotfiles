@@ -151,6 +151,7 @@ mkdir -p ~/.codex
 ln -sf "$DOTFILES_PATH/.claude/CLAUDE.md" ~/.codex/AGENTS.md
 mkdir -p ~/.agents
 ln -sfn "$DOTFILES_PATH/.agents/skills" ~/.agents/skills
+ln -sfn "$DOTFILES_PATH/omp/extensions" ~/.omp/agent/extensions
 
 #### Git
 # --add because workspaces already set multiple include.path values, which a plain set refuses to overwrite.
