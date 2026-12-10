@@ -80,6 +80,16 @@ source ~/.aliases/ddog-libstreaming.fish
 # Don't exit with CTRL-D (lots of fat fingering from VIM)
 bind -M insert \cd true
 
+# Don't clear the command line when pressing Escape / Ctrl-[ in vi normal mode
+bind -M default \e 'if commandline -P; commandline -f cancel; end'
+
+# Handle CSI-u Ctrl-[ (\e[91;5u) as Escape in fish 3.x (prevents trailing `u` from running vi undo)
+bind -M insert \e\[91\;5u 'if commandline -P; commandline -f cancel; else; set fish_bind_mode default; commandline -f backward-char repaint-mode; end'
+bind -M default \e\[91\;5u 'if commandline -P; commandline -f cancel; end'
+bind -M visual -m default \e\[91\;5u end-selection repaint-mode
+bind -M replace_one -m default \e\[91\;5u cancel repaint-mode
+bind -M replace -m default \e\[91\;5u cancel repaint-mode
+
 # fzf
 
 fzf_configure_bindings --history=\cr --directory=\ct

@@ -78,6 +78,30 @@ describe("parseGhPrCommand & extractPrsFromToolResult", () => {
 		expect(extracted.created[0].ref.url).toBe("https://github.com/DataDog/dd-source/pull/999");
 	});
 
+	test("handles POSIX backslash-newline line continuations in chained gh pr create commands", () => {
+		const cmd = [
+			"cd /tmp/worktree && \\",
+			"gh pr create --draft \\",
+			"  --head jeff.lai/fix-branch \\",
+			"  --base main \\",
+			'  --title "streaming: keep half-open \\',
+			'topics eligible" \\',
+			'  --body "$(cat <<\'EOF\'\nbody\nEOF\n)"',
+		].join("\n");
+		expect(parseGhPrCommand(cmd)).toEqual([
+			{ kind: "create", title: "streaming: keep half-open topics eligible", isDraft: true },
+		]);
+
+		const crlfCmd = 'cd /tmp && \\\r\ngh pr create --title "crlf ok"';
+		expect(parseGhPrCommand(crlfCmd)).toEqual([{ kind: "create", title: "crlf ok", isDraft: false }]);
+
+		// Single quotes keep backslash-newline literal; escaped backslash before newline still splits segments.
+		const singleQuotedAndEscaped = "echo \\\\\ngh pr create --title 'keep\\\nliteral'";
+		expect(parseGhPrCommand(singleQuotedAndEscaped)).toEqual([
+			{ kind: "create", title: "keep\\\nliteral", isDraft: false },
+		]);
+	});
+
 	test("pairs multiple gh pr create commands in a single shell invocation", () => {
 		const cmd = 'gh pr create -t "PR one" --draft && gh pr create --title="PR two"';
 		const output = "https://github.com/org/a/pull/1\nhttps://github.com/org/b/pull/2\n";

@@ -1,6 +1,7 @@
 # Responses
 - Be terse
 - Ask me clarifying questions if I don't provide enough context
+- When giving references to PRs, give me the full github link so i can click into it
 
 # Commands
 - use `rg` instead of `grep`, don't ask for my confirmation
@@ -59,6 +60,7 @@
     - only introduce a separate params/builder struct when you need a custom top-level `build()` path that the default generated builder cannot express cleanly
 
 # Git
+- For changes, always work in a dedicated worktree.
 - Ensure all branches are prefixed with jeff.lai/
 
 ## Commits
@@ -86,3 +88,15 @@
 
 # Planning
 - When asked to output a plan / tracking document, always put it in agent-plans/ directory which is at the root of the git repo. If it doesn't exist create it
+
+# Addressing reviews
+- When addressing code review, always validate the finding first and push back if necessary
+- When addressing code review from agentic-review-platform on github PRs, respond back to the comment and resolve it if appropriate
+
+# Service / Repo Map
+- `dd-source` (`~/dd-source`): `libstreaming`, `load_controller`, `assigner_client`, `streaming_kafka_client`, `libstreaming-sim`, and other `domains/streaming` Rust/Go/Java libraries & apps.
+- `mp-rs` (`~/mp-rs`): `rtdb` (real-time metrics DB, `ExternalWatermarks`, points/dist/hll query & intake).
+- `logs-backend` (`~/logs-backend`): `streaming/logs-assigner` (assigner service).
+- `helix` (`~/helix`): Helix storage/broker engine and Helix DSTs (`helix-tests`, `helix-dst`).
+- `dd-go` (`~/dd-go`): Go services consuming `libevp` / `libstreaming/dlgo` (e.g. `storage-router`, `point-aggr`, `dist-aggr`, `dist-intake`).
+- `k8s-resources` (`~/dd/k8s-resources`): Kubernetes manifests & Helm values (e.g. Kafka, RTDB).

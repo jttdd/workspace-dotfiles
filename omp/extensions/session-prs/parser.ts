@@ -486,6 +486,11 @@ function splitShellSegments(command: string): string[] {
 			continue;
 		}
 		if (ch === "\\") {
+			const skip = lineContinuationLength(command, i);
+			if (skip > 0) {
+				i += skip;
+				continue;
+			}
 			current += ch;
 			escaped = true;
 			continue;
@@ -550,8 +555,17 @@ function tokenizeShellWords(segment: string): string[] {
 		if (quote === '"') {
 			if (ch === '"') {
 				quote = null;
-			} else if (ch === "\\" && i + 1 < segment.length && ['"', "\\", "$", "`"].includes(segment[i + 1])) {
-				current += segment[++i];
+			} else if (ch === "\\") {
+				const skip = lineContinuationLength(segment, i);
+				if (skip > 0) {
+					i += skip;
+					continue;
+				}
+				if (i + 1 < segment.length && ['"', "\\", "$", "`"].includes(segment[i + 1])) {
+					current += segment[++i];
+				} else {
+					current += ch;
+				}
 			} else {
 				current += ch;
 			}
@@ -559,6 +573,11 @@ function tokenizeShellWords(segment: string): string[] {
 			continue;
 		}
 		if (ch === "\\") {
+			const skip = lineContinuationLength(segment, i);
+			if (skip > 0) {
+				i += skip;
+				continue;
+			}
 			escaped = true;
 			inToken = true;
 			continue;
@@ -582,4 +601,10 @@ function tokenizeShellWords(segment: string): string[] {
 
 	if (inToken) tokens.push(current);
 	return tokens;
+}
+
+function lineContinuationLength(text: string, backslashIndex: number): number {
+	if (text[backslashIndex + 1] === "\n") return 1;
+	if (text[backslashIndex + 1] === "\r" && text[backslashIndex + 2] === "\n") return 2;
+	return 0;
 }

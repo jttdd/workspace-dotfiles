@@ -151,6 +151,8 @@ mkdir -p ~/.codex
 ln -sf "$DOTFILES_PATH/.claude/CLAUDE.md" ~/.codex/AGENTS.md
 mkdir -p ~/.agents
 ln -sfn "$DOTFILES_PATH/.agents/skills" ~/.agents/skills
+mkdir -p ~/.omp/agent
+ln -sf "$DOTFILES_PATH/.claude/CLAUDE.md" ~/.omp/agent/AGENTS.md
 ln -sfn "$DOTFILES_PATH/omp/extensions" ~/.omp/agent/extensions
 
 #### Git
